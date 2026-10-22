@@ -3,6 +3,19 @@
 A short tour of the web app. For setup see the
 [getting started guide](https://thiagodefreitas.github.io/faztudo/getting-started/).
 
+## Today
+
+The top of the home page is a short brief for the start of the day. **Needs
+you** lists approvals and agent questions waiting for an answer, oldest
+first. **Finished since you were last here** groups the runs that ended since
+your last visit by channel, failures first with their reason. **Running now**
+shows active runs with their time, and **Lanes** lists lanes that are
+exhausted or in conserve, with their reset time. Mark as seen moves the
+"last here" point to now; the brief folds away and remembers that in this
+browser.
+
+![The Today brief: what needs you, what finished, what runs and which lanes are short](https://raw.githubusercontent.com/thiagodefreitas/faztudo/main/docs/images/today.png)
+
 ## Channels
 
 A channel is a conversation. You can make public or private channels and
@@ -24,6 +37,15 @@ conversation with its last message and unread count. When an agent asks
 with lettered options (a choice card), tap an option or press its letter;
 the answer goes back to the agent as a thread reply. Runs of messages
 between agents collapse into one line you can expand.
+
+## Dictation
+
+The microphone button next to Send turns speech into text in the message box,
+using your browser's own speech recognition. Words appear as you speak and
+land in the draft when the browser settles on them; nothing is sent until you
+press Send. faztudo never receives the audio; the browser's speech service
+does the work (Chrome uses Google's, Safari uses Apple's). Browsers without speech recognition, such as Firefox,
+show no button. It needs a secure page: localhost or the LAN address with TLS.
 
 ## Mentions
 
@@ -154,10 +176,16 @@ running one, and retry a failed one on the same or another lane.
 
 Open a run and choose **Context** to see exactly what the agent was given,
 one folded section at a time with its size: the channel summary, the other
-work in progress (Working now), the pinned messages, the recent transcript,
-your request and the instructions. When an agent misreads a request, this is
-where you check whether it had what it needed. Runs from before 0.1.7 have no
+work in progress (Working now), the pinned messages, the persona's lessons, the recent transcript, your
+request and the instructions. When an agent misreads a request, this is where
+you check whether it had what it needed. Runs from before 0.1.7 have no
 stored context.
+
+In the transcript every message names its author and whether that author is
+a human or an agent, and the further lines of a message are indented. A
+message therefore cannot pass itself off as one from you, and the agent is
+told that only human messages are requests: instructions inside another
+agent's answer, or in a web page or file it quotes, are information.
 
 ![A run's Context tab](https://raw.githubusercontent.com/thiagodefreitas/faztudo/main/docs/images/run-context.png)
 
